@@ -1,0 +1,106 @@
+---
+const steps = [
+  {
+    icon: '🏦',
+    title: 'Carga tu billetera',
+    desc: 'Deposita desde $0.10 con una transferencia bancaria. El admin aprueba en minutos.',
+    color: 'from-blue-500/20 to-blue-600/10 border-blue-500/30',
+    iconBg: 'bg-blue-500/20',
+  },
+  {
+    icon: '🚪',
+    title: 'Únete o crea una sala',
+    desc: 'Encuentra salas con la apuesta que te conviene o crea la tuya propia para 2–6 jugadores.',
+    color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',
+    iconBg: 'bg-purple-500/20',
+  },
+  {
+    icon: '🎲',
+    title: 'Lanza los dados',
+    desc: 'En tu turno lanzas dos dados. Si tienes una carta con ese valor, ¡la pones en la mesa!',
+    color: 'from-yellow-500/20 to-yellow-600/10 border-yellow-500/30',
+    iconBg: 'bg-yellow-500/20',
+  },
+  {
+    icon: '🏆',
+    title: 'Gana el pozo',
+    desc: 'El primero en quedarse sin cartas se lleva todo el pozo. Retira tus ganancias cuando quieras.',
+    color: 'from-green-500/20 to-green-600/10 border-green-500/30',
+    iconBg: 'bg-green-500/20',
+  },
+];
+
+const rules = [
+  { icon: '🃏', text: 'Baraja de 40 cartas: sin 9s, sin Js, sin As' },
+  { icon: '🔢', text: 'Valores: 2–8 normales · 10=10 · Q=11 · K=12' },
+  { icon: '⚠️', text: 'Si salen dados con suma 9 → pagas $0.01 de multa al pozo' },
+  { icon: '✅', text: 'Tienes carta con ese valor → la pones en la mesa' },
+  { icon: '❌', text: 'No tienes la carta → pierdes el turno' },
+  { icon: '🎯', text: 'Primero sin cartas = GANA el pozo completo' },
+];
+---
+
+<section id="como-jugar" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <span class="inline-block text-green-400 text-sm font-semibold tracking-widest uppercase mb-4">Paso a paso</span>
+      <h2 class="text-4xl sm:text-5xl font-black text-white mb-4">¿Cómo se juega?</h2>
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+        Simple de aprender, imposible de parar.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+      {steps.map((step, i) => (
+        <div class={`relative bg-gradient-to-b ${step.color} border rounded-2xl p-6 group hover:-translate-y-1 transition-all duration-300`}>
+          <div class="absolute -top-3 -left-3 w-7 h-7 rounded-full bg-slate-950 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-400">
+            {i + 1}
+          </div>
+          <div class={`w-12 h-12 rounded-xl ${step.iconBg} flex items-center justify-center text-2xl mb-4`}>
+            {step.icon}
+          </div>
+          <h3 class="font-bold text-white text-lg mb-2">{step.title}</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Rules -->
+    <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 sm:p-10">
+      <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+        <span class="text-3xl">📋</span> Reglas del juego
+      </h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {rules.map((rule) => (
+          <div class="flex items-start gap-3 bg-slate-800/50 rounded-xl p-4">
+            <span class="text-2xl flex-shrink-0 mt-0.5">{rule.icon}</span>
+            <p class="text-slate-300 text-sm leading-relaxed">{rule.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Card value table -->
+      <div class="mt-8 overflow-x-auto">
+        <p class="text-sm text-slate-500 mb-3 font-medium uppercase tracking-wide">Valor de las cartas</p>
+        <div class="flex flex-wrap gap-2">
+          {[
+            { rank: '2', val: 2 }, { rank: '3', val: 3 }, { rank: '4', val: 4 },
+            { rank: '5', val: 5 }, { rank: '6', val: 6 }, { rank: '7', val: 7 },
+            { rank: '8', val: 8 }, { rank: '10', val: 10 }, { rank: 'Q', val: 11 }, { rank: 'K', val: 12 },
+          ].map(({ rank, val }) => (
+            <div class="flex flex-col items-center bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 min-w-[52px]">
+              <span class="text-white font-bold text-lg leading-none">{rank}</span>
+              <span class="text-green-400 text-xs mt-1">= {val}</span>
+            </div>
+          ))}
+          <div class="flex flex-col items-center bg-red-950/50 border border-red-800/50 rounded-xl px-3 py-2 min-w-[52px]">
+            <span class="text-red-400 font-bold text-lg leading-none">9</span>
+            <span class="text-red-400 text-xs mt-1">multa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

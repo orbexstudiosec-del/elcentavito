@@ -1,0 +1,27 @@
+---
+const APP_URL = 'http://localhost:3000';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-800 py-12">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🪙</span>
+        <span class="text-lg font-bold text-white">El Centavito</span>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+        <a href="#como-jugar" class="hover:text-white transition-colors">Cómo jugar</a>
+        <a href="#caracteristicas" class="hover:text-white transition-colors">Características</a>
+        <a href="#dinero" class="hover:text-white transition-colors">Depósitos y retiros</a>
+        <a href={`${APP_URL}/login`} class="hover:text-white transition-colors">Ingresar</a>
+        <a href={`${APP_URL}/register`} class="text-green-400 hover:text-green-300 transition-colors font-medium">Registrarse</a>
+      </nav>
+    </div>
+
+    <div class="mt-8 pt-8 border-t border-slate-800/60 text-center text-slate-600 text-sm">
+      <p>© {year} El Centavito. Juega con responsabilidad. Solo mayores de 18 años.</p>
+    </div>
+  </div>
+</footer>
