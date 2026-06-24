@@ -1,0 +1,108 @@
+---
+const testimonials = [
+  {
+    name: 'Carlos M.',
+    initials: 'CM',
+    location: 'Guayaquil',
+    stars: 5,
+    text: '¡Increíble! Jugaba El Centavito con mis primos cada fin de semana. Ahora lo juego en línea desde el trabajo sin que nadie se dé cuenta 😂. Ya gané $15 esta semana.',
+    color: 'from-navy to-blue-900',
+    border: 'border-blue-500/30',
+    badge: 'Jugador frecuente',
+  },
+  {
+    name: 'Daniela R.',
+    initials: 'DR',
+    location: 'Quito',
+    stars: 5,
+    text: 'Al principio desconfiaba, pero deposité $2 para probar y retiré $8 a mi cuenta en el mismo día. La plataforma es super seria y el chat de la sala es demasiado chistoso.',
+    color: 'from-crimson/40 to-red-900',
+    border: 'border-crimson/30',
+    badge: 'Ha retirado ✓',
+  },
+  {
+    name: 'Luis P.',
+    initials: 'LP',
+    location: 'Cuenca',
+    stars: 5,
+    text: 'La interfaz está brutal, se ve profesional. Los dados en tiempo real son una locura. Me gané el pozo de $12 con un K que tenía guardado desde el inicio.',
+    color: 'from-gold/20 to-amber-900/40',
+    border: 'border-gold/25',
+    badge: '💰 Ganó $12',
+  },
+];
+---
+
+<section class="py-24 sm:py-32 felt-pattern relative">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background: radial-gradient(ellipse at 50% 100%, rgba(245,197,24,0.04) 0%, transparent 60%);"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+
+    <!-- Header -->
+    <div class="text-center mb-16" data-reveal>
+      <p class="text-gold text-sm font-semibold tracking-[0.25em] uppercase mb-3">Lo que dicen los jugadores</p>
+      <h2 class="font-title text-5xl sm:text-6xl text-white tracking-wider">TESTIMONIOS</h2>
+      <div class="mt-4 w-24 h-px mx-auto" style="background: linear-gradient(90deg, transparent, #f5c518, transparent);"></div>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-3 gap-6">
+      {testimonials.map((t, i) => (
+        <div
+          class={`relative bg-gradient-to-b ${t.color} border ${t.border} rounded-2xl p-7 hover:-translate-y-2 transition-all duration-300 group`}
+          data-reveal
+          data-reveal-delay={String(i * 150)}
+        >
+          <!-- Badge -->
+          <div class="absolute -top-3 right-5 bg-felt3 border border-gold/20 text-gold/80 text-xs font-semibold px-3 py-1 rounded-full">
+            {t.badge}
+          </div>
+
+          <!-- Stars -->
+          <div class="flex gap-0.5 mb-4">
+            {Array.from({ length: t.stars }).map(() => (
+              <span class="text-gold text-base">★</span>
+            ))}
+          </div>
+
+          <!-- Quote -->
+          <p class="text-white/75 text-sm leading-relaxed font-light mb-6 italic">
+            "{t.text}"
+          </p>
+
+          <!-- Author -->
+          <div class="flex items-center gap-3">
+            <!-- Avatar with initials -->
+            <div
+              class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm"
+              style="background: linear-gradient(135deg, rgba(245,197,24,0.3), rgba(245,197,24,0.1)); border: 1.5px solid rgba(245,197,24,0.4); color: #f5c518;"
+            >
+              {t.initials}
+            </div>
+            <div>
+              <div class="font-semibold text-white text-sm">{t.name}</div>
+              <div class="text-white/40 text-xs">{t.location}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Trust bar -->
+    <div class="mt-12 flex flex-wrap justify-center gap-8 text-center" data-reveal>
+      {[
+        { icon: '🔐', text: 'Pagos verificados' },
+        { icon: '🏦', text: 'Retiros al banco' },
+        { icon: '💬', text: 'Soporte real' },
+        { icon: '🎲', text: 'Juego justo' },
+      ].map(({ icon, text }) => (
+        <div class="flex items-center gap-2 text-white/50 text-sm">
+          <span class="text-xl">{icon}</span>
+          <span>{text}</span>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

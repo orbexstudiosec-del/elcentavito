@@ -1,0 +1,55 @@
+---
+const APP_URL = 'http://localhost:3000';
+---
+
+<section id="depositos" class="py-24 sm:py-32 relative overflow-hidden">
+  <!-- Gold background -->
+  <div class="absolute inset-0 bg-gold-shine"></div>
+
+  <!-- Texture overlay -->
+  <div class="absolute inset-0 opacity-5"
+       style="background-image: repeating-linear-gradient(45deg, #000 0, #000 1px, transparent 0, transparent 50%); background-size: 8px 8px;"></div>
+
+  <!-- Decorative suits -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    {['♠', '♥', '♦', '♣'].map((suit, i) => (
+      <div
+        class="absolute font-title text-felt opacity-5 select-none"
+        style={`font-size: 12rem; top: ${i % 2 === 0 ? '-2rem' : 'auto'}; bottom: ${i % 2 !== 0 ? '-2rem' : 'auto'}; left: ${i * 25}%; transform: rotate(${i * 15 - 20}deg);`}
+      >
+        {suit}
+      </div>
+    ))}
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <div data-reveal>
+      <p class="text-felt/60 text-sm font-semibold tracking-[0.25em] uppercase mb-4">La mesa te espera</p>
+      <h2 class="font-title text-6xl sm:text-7xl md:text-8xl text-felt tracking-wider leading-none mb-6">
+        ¿LISTO PARA<br />JUGAR?
+      </h2>
+      <p class="text-felt/70 text-lg mb-10 font-light max-w-md mx-auto">
+        Únete a los cientos de jugadores que ya disfrutan El Centavito en línea.
+        Comienza con solo $1.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href={`${APP_URL}/register`}
+          class="inline-flex items-center justify-center gap-2 bg-felt hover:bg-felt2 text-gold font-bold text-xl px-12 py-5 rounded-2xl transition-all duration-300 hover:shadow-[0_0_40px_rgba(10,46,26,0.6)] hover:-translate-y-1"
+        >
+          🃏 Crear cuenta gratis
+        </a>
+        <a
+          href={`${APP_URL}/login`}
+          class="inline-flex items-center justify-center gap-2 border-2 border-felt/30 text-felt hover:bg-felt/10 font-semibold text-xl px-10 py-5 rounded-2xl transition-all duration-300"
+        >
+          Ya tengo cuenta →
+        </a>
+      </div>
+
+      <p class="mt-6 text-felt/50 text-sm">Sin cuota de inscripción · Retira cuando quieras</p>
+    </div>
+  </div>
+</section>

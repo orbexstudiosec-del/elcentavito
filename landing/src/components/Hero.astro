@@ -1,78 +1,147 @@
 ---
 const APP_URL = 'http://localhost:3000';
+
+// Playing cards scattered in the background
+const cards = [
+  { rank: 'A',  suit: '♠', color: 'white', rot: '-18deg', top: '12%',  left: '4%',   anim: 'float-1', size: 'lg' },
+  { rank: 'K',  suit: '♥', color: '#e74c3c', rot: '14deg',  top: '18%',  right: '5%',  anim: 'float-2', size: 'md' },
+  { rank: 'Q',  suit: '♦', color: '#e74c3c', rot: '-8deg',  top: '65%',  left: '2%',   anim: 'float-3', size: 'sm' },
+  { rank: '7',  suit: '♣', color: 'white', rot: '22deg',  top: '70%',  right: '3%',  anim: 'float-4', size: 'md' },
+  { rank: 'J',  suit: '♥', color: '#e74c3c', rot: '-25deg', top: '40%',  left: '6%',   anim: 'float-5', size: 'sm' },
+  { rank: '10', suit: '♠', color: 'white', rot: '10deg',  top: '45%',  right: '7%',  anim: 'float-6', size: 'md' },
+];
+
+const sizeCls = { lg: 'w-20 h-28', md: 'w-16 h-22', sm: 'w-12 h-17' };
 ---
 
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-  <!-- Fondo con gradiente y grid -->
-  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#14532d33_0%,_transparent_60%)]"></div>
-  <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden felt-pattern pt-16">
 
-  <!-- Cartas flotantes decorativas -->
-  <div class="absolute inset-0 pointer-events-none overflow-hidden">
-    <div class="absolute top-24 left-[8%] animate-float opacity-20 text-7xl rotate-[-15deg]">🃏</div>
-    <div class="absolute top-40 right-[10%] animate-float-delay opacity-15 text-6xl rotate-[12deg]">🎴</div>
-    <div class="absolute bottom-32 left-[15%] animate-float opacity-10 text-5xl rotate-[8deg]">🀄</div>
-    <div class="absolute bottom-40 right-[8%] animate-float-delay opacity-20 text-6xl rotate-[-10deg]">🃏</div>
-    <div class="absolute top-1/2 left-[3%] animate-float opacity-10 text-5xl rotate-[20deg]">🎲</div>
-    <div class="absolute top-1/3 right-[4%] animate-float-delay opacity-10 text-5xl rotate-[-18deg]">🎲</div>
+  <!-- Deep radial glow center -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
+         style="background: radial-gradient(circle, rgba(245,197,24,0.07) 0%, transparent 70%);"></div>
+    <div class="absolute top-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, transparent, rgba(245,197,24,0.4), transparent);"></div>
   </div>
 
+  <!-- Floating cards -->
+  {cards.map((c) => (
+    <div
+      class={`absolute pointer-events-none ${sizeCls[c.size as keyof typeof sizeCls] || 'w-16 h-24'}`}
+      style={`
+        top: ${c.top};
+        ${c.left ? `left: ${c.left};` : ''}
+        ${c.right ? `right: ${c.right};` : ''}
+        transform: rotate(${c.rot});
+        animation: floatCard ${c.anim === 'float-1' ? '5s' : c.anim === 'float-2' ? '6.5s' : c.anim === 'float-3' ? '4.8s' : c.anim === 'float-4' ? '7s' : c.anim === 'float-5' ? '5.5s' : '6s'} ease-in-out ${c.anim === 'float-2' ? '1.2s' : c.anim === 'float-3' ? '2.5s' : c.anim === 'float-4' ? '0.8s' : c.anim === 'float-5' ? '3s' : c.anim === 'float-6' ? '1.8s' : '0s'} infinite;
+        opacity: 0.22;
+      `}
+    >
+      <div class="w-full h-full bg-white rounded-lg shadow-card flex flex-col items-start justify-between p-1.5 border border-white/10">
+        <div class="leading-none" style={`color: ${c.color}; font-size: 0.75rem; font-weight: 800; font-family: 'Poppins', sans-serif;`}>
+          {c.rank}<br />{c.suit}
+        </div>
+        <div class="self-end rotate-180 leading-none" style={`color: ${c.color}; font-size: 0.75rem; font-weight: 800; font-family: 'Poppins', sans-serif;`}>
+          {c.rank}<br />{c.suit}
+        </div>
+      </div>
+    </div>
+  ))}
+
+  <!-- Content -->
   <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-    <!-- Badge -->
-    <div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-medium px-4 py-2 rounded-full mb-8">
-      <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-      Partidas en vivo ahora mismo
+
+    <!-- Online badge -->
+    <div
+      class="inline-flex items-center gap-2 bg-felt3 border border-gold/30 text-sm font-medium text-white/90 px-4 py-2 rounded-full mb-8 shadow-gold-sm"
+      data-reveal
+    >
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+      </span>
+      🟢 243 jugadores en línea ahora
     </div>
 
-    <!-- Título -->
-    <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-none mb-6 tracking-tight">
-      <span class="block text-white">Juega.</span>
-      <span class="block text-green-400">Gana.</span>
-      <span class="block text-white">Cobra.</span>
+    <!-- Title -->
+    <h1
+      class="font-title text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-none mb-6 tracking-wider"
+      data-reveal
+      data-reveal-delay="100"
+    >
+      <span class="block text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">EL JUEGO DE CARTAS</span>
+      <span class="block text-gold-shine drop-shadow-[0_0_30px_rgba(245,197,24,0.4)]">QUE TODOS</span>
+      <span class="block text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">CONOCEMOS</span>
     </h1>
 
-    <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-      El Centavito es el juego de cartas multijugador más adictivo de Ecuador.
-      Lanza los dados, pon tus cartas y llévate el pozo — <strong class="text-white">en dinero real.</strong>
+    <!-- Subtitle -->
+    <p
+      class="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto mb-4 font-light leading-relaxed"
+      data-reveal
+      data-reveal-delay="200"
+    >
+      Ahora en línea
+    </p>
+    <p
+      class="text-base sm:text-lg text-white/60 max-w-xl mx-auto mb-10 leading-relaxed"
+      data-reveal
+      data-reveal-delay="300"
+    >
+      Juega con amigos, gana dinero real, retira cuando quieras.
     </p>
 
     <!-- CTAs -->
-    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+    <div
+      class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+      data-reveal
+      data-reveal-delay="400"
+    >
       <a
         href={`${APP_URL}/register`}
-        class="group relative bg-green-500 hover:bg-green-400 text-slate-950 font-bold text-lg px-8 py-4 rounded-2xl transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(34,197,94,0.4)] w-full sm:w-auto"
+        class="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-felt font-bold text-lg px-10 py-4 rounded-2xl transition-all duration-300 shadow-gold hover:shadow-[0_0_50px_rgba(245,197,24,0.55)] hover:-translate-y-0.5"
       >
-        Crear cuenta gratis
-        <span class="ml-2 group-hover:translate-x-1 inline-block transition-transform">→</span>
+        <span>🃏</span>
+        Jugar Ahora
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
       </a>
+
       <a
-        href="#como-jugar"
-        class="text-slate-300 hover:text-white font-semibold text-lg px-8 py-4 rounded-2xl border border-slate-700 hover:border-slate-500 transition-all w-full sm:w-auto text-center"
+        href="#como-funciona"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gold/50 text-gold hover:bg-gold/10 hover:border-gold font-semibold text-lg px-10 py-4 rounded-2xl transition-all duration-300"
       >
-        ¿Cómo se juega?
+        Cómo funciona
       </a>
     </div>
 
-    <!-- Stats -->
-    <div class="grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto">
-      {[
-        { value: '2–6', label: 'jugadores por sala' },
-        { value: '$0.10', label: 'apuesta mínima' },
-        { value: '100%', label: 'al ganador' },
-      ].map(({ value, label }) => (
-        <div class="text-center">
-          <div class="text-2xl sm:text-3xl font-black text-green-400">{value}</div>
-          <div class="text-xs sm:text-sm text-slate-500 mt-1">{label}</div>
-        </div>
-      ))}
+    <!-- Cards preview -->
+    <div class="mt-16 flex justify-center gap-2 sm:gap-3" data-reveal data-reveal-delay="500">
+      {['2♠', 'K♥', '7♦', 'Q♣', '10♥', '8♠', 'A♦'].map((c, i) => {
+        const isRed = c.includes('♥') || c.includes('♦');
+        return (
+          <div
+            class="w-10 sm:w-14 h-14 sm:h-20 bg-white rounded-lg shadow-card flex flex-col items-start justify-between p-1 sm:p-1.5 border border-white/20"
+            style={`transform: rotate(${(i - 3) * 5}deg); transition: transform 0.3s; position: relative; z-index: ${7 - Math.abs(i - 3)}`}
+          >
+            <div class={`text-xs sm:text-sm font-bold leading-tight ${isRed ? 'text-crimson' : 'text-slate-900'}`}>
+              {c}
+            </div>
+            <div class={`self-end rotate-180 text-xs sm:text-sm font-bold leading-tight ${isRed ? 'text-crimson' : 'text-slate-900'}`}>
+              {c}
+            </div>
+          </div>
+        );
+      })}
     </div>
+
   </div>
 
-  <!-- Scroll indicator -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600 animate-bounce">
-    <span class="text-xs tracking-widest uppercase">Descubre más</span>
-    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-    </svg>
-  </div>
+  <!-- Bottom fade -->
+  <div class="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+       style="background: linear-gradient(transparent, #0a2e1a);"></div>
 </section>
+
+<style>
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+    50%       { transform: translateY(-18px) rotate(var(--rot, 0deg)); }
+  }
+</style>

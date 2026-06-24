@@ -1,0 +1,75 @@
+---
+const features = [
+  {
+    icon: '🃏',
+    title: 'Juego 100% ecuatoriano',
+    desc: 'El Centavito nació en nuestras mesas. Lo digitalizamos para que nunca pare la diversión, sin importar dónde estés.',
+    accent: 'border-t-gold',
+  },
+  {
+    icon: '⚡',
+    title: 'Partidas en tiempo real',
+    desc: 'WebSockets de alta velocidad. Cada jugada se refleja en milisegundos para todos los jugadores. Cero retrasos.',
+    accent: 'border-t-blue-500',
+  },
+  {
+    icon: '💸',
+    title: 'Retiros rápidos',
+    desc: 'Solicita tu retiro y el admin lo procesa el mismo día. Tu dinero llega directo a tu cuenta bancaria.',
+    accent: 'border-t-green-500',
+  },
+  {
+    icon: '🔒',
+    title: 'Plataforma segura',
+    desc: 'Autenticación JWT, transacciones auditadas y comprobantes verificados. Tu dinero siempre está protegido.',
+    accent: 'border-t-crimson',
+  },
+];
+---
+
+<section class="py-24 sm:py-32" style="background: linear-gradient(180deg, #0a2e1a 0%, #061a0f 100%);">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- Header -->
+    <div class="text-center mb-16" data-reveal>
+      <p class="text-gold text-sm font-semibold tracking-[0.25em] uppercase mb-3">Nuestra diferencia</p>
+      <h2 class="font-title text-5xl sm:text-6xl text-white tracking-wider">POR QUÉ EL CENTAVITO</h2>
+      <div class="mt-4 w-24 h-px mx-auto" style="background: linear-gradient(90deg, transparent, #f5c518, transparent);"></div>
+    </div>
+
+    <!-- Feature grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {features.map((f, i) => (
+        <div
+          class={`group bg-felt3/60 border border-gold/10 border-t-2 ${f.accent} rounded-2xl p-7 hover:bg-felt3 hover:border-gold/25 hover:-translate-y-2 transition-all duration-300 cursor-default`}
+          data-reveal
+          data-reveal-delay={String(i * 100)}
+        >
+          <div class="text-5xl mb-5 group-hover:scale-110 transition-transform duration-300">{f.icon}</div>
+          <h3 class="font-title text-xl text-white tracking-wide mb-3">{f.title}</h3>
+          <p class="text-white/55 text-sm leading-relaxed font-light">{f.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Stats bar -->
+    <div
+      class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 bg-felt3/40 border border-gold/15 rounded-2xl p-6 sm:p-8"
+      data-reveal
+    >
+      {[
+        { value: '2–6',    label: 'jugadores por sala',    icon: '👥' },
+        { value: '$0.10',  label: 'apuesta mínima',        icon: '💰' },
+        { value: '100%',   label: 'al ganador del pozo',   icon: '🏆' },
+        { value: '24/7',   label: 'disponible siempre',    icon: '⏰' },
+      ].map(({ value, label, icon }) => (
+        <div class="text-center group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">{icon}</div>
+          <div class="font-title text-4xl text-gold tracking-wider">{value}</div>
+          <div class="text-white/50 text-xs mt-1 font-light">{label}</div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

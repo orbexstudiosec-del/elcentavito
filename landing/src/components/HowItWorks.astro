@@ -1,0 +1,80 @@
+---
+const steps = [
+  {
+    n: '01',
+    icon: '👤',
+    title: 'Crea tu cuenta gratis',
+    desc: 'Regístrate en segundos con tu email. Sin tarjetas de crédito, sin complicaciones. Tu cuenta es gratis para siempre.',
+    color: 'from-navy/40 to-navy/10',
+    border: 'border-navy/50 hover:border-blue-400/60',
+    glow: 'hover:shadow-[0_0_30px_rgba(26,58,143,0.4)]',
+  },
+  {
+    n: '02',
+    icon: '💳',
+    title: 'Recarga tus fichas desde $1',
+    desc: 'Transfiere desde $1 y sube tu comprobante. El admin lo aprueba en minutos y tus fichas aparecen al instante.',
+    color: 'from-gold/20 to-gold/5',
+    border: 'border-gold/30 hover:border-gold/70',
+    glow: 'hover:shadow-gold',
+    featured: true,
+  },
+  {
+    n: '03',
+    icon: '🏆',
+    title: 'Juega y retira tus ganancias',
+    desc: 'Únete a una sala, lanza los dados y gana el pozo. Retira tus ganancias a tu cuenta bancaria cuando quieras.',
+    color: 'from-crimson/20 to-crimson/5',
+    border: 'border-crimson/30 hover:border-crimson/60',
+    glow: 'hover:shadow-[0_0_30px_rgba(192,57,43,0.35)]',
+  },
+];
+---
+
+<section id="como-funciona" class="py-24 sm:py-32 felt-pattern relative">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background: radial-gradient(ellipse at 50% 50%, rgba(26,58,143,0.06) 0%, transparent 70%);"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+
+    <!-- Header -->
+    <div class="text-center mb-16" data-reveal>
+      <p class="font-body text-gold text-sm font-semibold tracking-[0.25em] uppercase mb-3">Tan fácil como 1, 2, 3</p>
+      <h2 class="font-title text-5xl sm:text-6xl text-white tracking-wider">CÓMO FUNCIONA</h2>
+      <div class="mt-4 w-24 h-px mx-auto" style="background: linear-gradient(90deg, transparent, #f5c518, transparent);"></div>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid md:grid-cols-3 gap-6 relative">
+
+      <!-- Connecting line (desktop) -->
+      <div class="hidden md:block absolute top-16 left-1/3 right-1/3 h-px"
+           style="background: linear-gradient(90deg, transparent, rgba(245,197,24,0.3), transparent); z-index: 0;"></div>
+
+      {steps.map((step, i) => (
+        <div
+          class={`relative bg-gradient-to-b ${step.color} border ${step.border} ${step.glow} rounded-2xl p-8 transition-all duration-400 hover:-translate-y-2 ${step.featured ? 'ring-1 ring-gold/30' : ''}`}
+          data-reveal
+          data-reveal-delay={String(i * 150)}
+        >
+          {step.featured && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-felt text-xs font-bold px-3 py-1 rounded-full">
+              MÁS POPULAR
+            </div>
+          )}
+
+          <!-- Step number -->
+          <div class="font-title text-6xl text-white/8 leading-none mb-4 select-none">{step.n}</div>
+
+          <!-- Icon -->
+          <div class="text-4xl mb-4">{step.icon}</div>
+
+          <!-- Content -->
+          <h3 class="font-title text-2xl text-white tracking-wide mb-3">{step.title}</h3>
+          <p class="text-white/60 text-sm leading-relaxed font-light">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
